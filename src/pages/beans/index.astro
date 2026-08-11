@@ -1,0 +1,139 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BeanCard from "../../components/BeanCard.astro";
+import { beans, origins, roasts, processes } from "../../data/beans";
+---
+
+<Layout
+  title="Beans"
+  description="Browse Drift's current lineup of single-origin coffee lots, sourced direct from farms across Indonesia, Ethiopia, and Colombia."
+>
+  <section class="px-6 pb-10 pt-14 md:px-10 md:pt-20">
+    <div class="mx-auto max-w-[1400px]">
+      <p class="text-[13px] font-medium uppercase tracking-[0.14em] text-rust" data-reveal>
+        The lineup
+      </p>
+      <h1 class="mt-3 max-w-2xl font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl" data-reveal>
+        Six lots, roasted this week.
+      </h1>
+      <p class="mt-6 max-w-lg text-base leading-relaxed text-ink-soft" data-reveal>
+        Everything here was roasted within the last seven days. Once a lot
+        sells out, it's gone until next harvest &mdash; we don't reorder to
+        keep a name on the shelf.
+      </p>
+    </div>
+  </section>
+
+  <section class="sticky top-16 z-40 border-y border-ink/10 bg-cream/95 px-6 py-4 backdrop-blur-sm md:px-10">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-8 gap-y-3">
+      <fieldset class="flex flex-wrap items-center gap-2">
+        <legend class="mr-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft/70">Roast</legend>
+        <button type="button" data-filter-group="roast" data-filter-value="all" class="filter-pill" aria-pressed="true">All</button>
+        {roasts.map((r) => (
+          <button type="button" data-filter-group="roast" data-filter-value={r} class="filter-pill" aria-pressed="false">{r}</button>
+        ))}
+      </fieldset>
+      <fieldset class="flex flex-wrap items-center gap-2">
+        <legend class="mr-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft/70">Process</legend>
+        <button type="button" data-filter-group="process" data-filter-value="all" class="filter-pill" aria-pressed="true">All</button>
+        {processes.map((p) => (
+          <button type="button" data-filter-group="process" data-filter-value={p} class="filter-pill" aria-pressed="false">{p}</button>
+        ))}
+      </fieldset>
+      <fieldset class="flex flex-wrap items-center gap-2">
+        <legend class="mr-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft/70">Origin</legend>
+        <button type="button" data-filter-group="origin" data-filter-value="all" class="filter-pill" aria-pressed="true">All</button>
+        {origins.map((o) => (
+          <button type="button" data-filter-group="origin" data-filter-value={o} class="filter-pill" aria-pressed="false">{o}</button>
+        ))}
+      </fieldset>
+      <p id="filter-count" class="ml-auto text-[13px] text-ink-soft/70">{beans.length} lots</p>
+    </div>
+  </section>
+
+  <section class="px-6 py-16 md:px-10 md:py-20">
+    <div id="bean-grid" class="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-3">
+      {beans.map((bean) => (
+        <div
+          data-bean-card
+          data-roast={bean.roast}
+          data-process={bean.process}
+          data-origin={bean.origin}
+        >
+          <BeanCard bean={bean} />
+        </div>
+      ))}
+    </div>
+    <p id="empty-state" class="hidden py-20 text-center font-display text-2xl text-ink-soft">
+      No lots match that combination right now.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .filter-pill {
+    border: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+    color: var(--color-ink-soft);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .filter-pill[aria-pressed="true"] {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    border-color: var(--color-ink);
+  }
+  .filter-pill:hover[aria-pressed="false"] {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+</style>
+
+<script>
+  const state: Record<string, string> = { roast: "all", process: "all", origin: "all" };
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-bean-card]"));
+  const countEl = document.getElementById("filter-count");
+  const emptyEl = document.getElementById("empty-state");
+
+  function applyFilters() {
+    let visible = 0;
+    for (const card of cards) {
+      const matches =
+        (state.roast === "all" || card.dataset.roast === state.roast) &&
+        (state.process === "all" || card.dataset.process === state.process) &&
+        (state.origin === "all" || card.dataset.origin === state.origin);
+      card.style.display = matches ? "" : "none";
+      if (matches) visible++;
+    }
+    if (countEl) countEl.textContent = `${visible} lot${visible === 1 ? "" : "s"}`;
+    emptyEl?.classList.toggle("hidden", visible !== 0);
+  }
+
+  function setPressed(group: string, value: string) {
+    document.querySelectorAll<HTMLElement>(`[data-filter-group="${group}"]`).forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.filterValue === value));
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-filter-group]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.dataset.filterGroup!;
+      const value = btn.dataset.filterValue!;
+      state[group] = value;
+      setPressed(group, value);
+      applyFilters();
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialRoast = params.get("roast");
+  if (initialRoast) {
+    state.roast = initialRoast;
+    setPressed("roast", initialRoast);
+  }
+  applyFilters();
+</script>

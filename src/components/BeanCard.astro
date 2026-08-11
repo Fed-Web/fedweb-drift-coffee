@@ -1,0 +1,52 @@
+---
+import type { Bean } from "../data/beans";
+import { formatIDR, accentMap } from "../lib/format";
+import BeanShape from "./illustrations/BeanShape.astro";
+
+interface Props {
+  bean: Bean;
+}
+const { bean } = Astro.props;
+const accent = accentMap[bean.accent];
+---
+
+<a
+  href={`/beans/${bean.slug}`}
+  class="group relative flex flex-col overflow-hidden rounded-[2px] border border-ink/10 bg-paper transition-all duration-500 hover:border-ink/30 hover:shadow-[6px_6px_0_0_var(--color-ink)]"
+>
+  <div class={`relative flex h-56 items-center justify-center ${accent.bg} overflow-hidden`}>
+    <BeanShape
+      class={`h-28 w-20 text-ink/90 transition-transform duration-700 group-hover:scale-110 group-hover:rotate-6`}
+    />
+    <span
+      class="absolute right-3 top-3 rounded-full border border-ink/20 bg-cream/90 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide text-ink"
+    >
+      {bean.roast}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <div>
+      <p class={`text-[11px] font-medium uppercase tracking-[0.14em] ${accent.text}`}>
+        {bean.origin} &middot; {bean.region}
+      </p>
+      <h3 class="mt-1.5 font-display text-2xl font-medium text-ink">{bean.name}</h3>
+    </div>
+    <p class="text-sm leading-relaxed text-ink-soft">{bean.blurb}</p>
+    <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
+      {
+        bean.notes.map((note) => (
+          <span class="rounded-full bg-ink/[0.04] px-2.5 py-1 text-[11px] text-ink-soft">
+            {note}
+          </span>
+        ))
+      }
+    </div>
+    <div class="mt-2 flex items-center justify-between border-t border-ink/10 pt-4">
+      <span class="font-display text-lg font-medium text-ink">{formatIDR(bean.price)}</span>
+      <span class="underline-draw text-[13px] font-medium uppercase tracking-wide text-ink">
+        View lot &rarr;
+      </span>
+    </div>
+  </div>
+</a>

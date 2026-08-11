@@ -1,0 +1,208 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const topics = ["General question", "Wholesale / cafe account", "Cupping flight booking", "Press / collaboration"];
+
+const faqs = [
+  {
+    q: "Do you ship outside Jakarta?",
+    a: "Yes — we ship nationwide via same-week courier. Orders placed before Thursday go out with that week's roast; anything later ships the following week so it isn't sitting fresh-roasted in a warehouse.",
+  },
+  {
+    q: "Can I buy green, unroasted coffee?",
+    a: "For a few lots, yes, in 5kg minimums. Ask through this form and we'll confirm what's available — some lots are too small a purchase to split before roasting.",
+  },
+  {
+    q: "Do you offer wholesale accounts for cafes?",
+    a: "We work with a small number of cafe partners on subscription roasting. Select \"Wholesale / cafe account\" below and tell us your weekly volume and we'll follow up with pricing.",
+  },
+  {
+    q: "Can I book a private cupping for a group?",
+    a: "Yes, up to 10 people at the tasting room, Tuesday to Friday mornings work best since the space is quieter. Give us at least a week's notice.",
+  },
+];
+---
+
+<Layout
+  title="Contact"
+  description="Get in touch with Drift Coffee Roasters — wholesale accounts, cupping bookings, or general questions."
+>
+  <section class="px-6 pb-16 pt-14 md:px-10 md:pt-20">
+    <div class="mx-auto max-w-[1400px]">
+      <p class="text-[13px] font-medium uppercase tracking-[0.14em] text-rust" data-reveal>Get in touch</p>
+      <h1 class="mt-3 max-w-2xl font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl" data-reveal>
+        Questions about a lot, an order, or a visit?
+      </h1>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:px-10 md:pb-32">
+    <div class="mx-auto grid max-w-[1400px] gap-16 md:grid-cols-[1fr_0.8fr]">
+      <div data-reveal>
+        <form id="contact-form" novalidate class="space-y-6">
+          <div>
+            <label for="name" class="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="mt-2 w-full border-0 border-b border-ink/20 bg-transparent py-3 font-display text-lg text-ink outline-none transition-colors focus:border-ink"
+              placeholder="Your name"
+            />
+            <p class="field-error mt-1.5 hidden text-xs text-rust">Please tell us your name.</p>
+          </div>
+
+          <div>
+            <label for="email" class="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="mt-2 w-full border-0 border-b border-ink/20 bg-transparent py-3 font-display text-lg text-ink outline-none transition-colors focus:border-ink"
+              placeholder="you@email.com"
+            />
+            <p class="field-error mt-1.5 hidden text-xs text-rust">Enter a valid email address.</p>
+          </div>
+
+          <div>
+            <label for="topic" class="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">Topic</label>
+            <select
+              id="topic"
+              name="topic"
+              required
+              class="mt-2 w-full border-0 border-b border-ink/20 bg-transparent py-3 font-display text-lg text-ink outline-none transition-colors focus:border-ink"
+            >
+              <option value="" disabled selected>Choose one</option>
+              {topics.map((t) => <option value={t}>{t}</option>)}
+            </select>
+            <p class="field-error mt-1.5 hidden text-xs text-rust">Pick a topic so we can route this properly.</p>
+          </div>
+
+          <div>
+            <label for="message" class="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows="5"
+              class="mt-2 w-full resize-none border-0 border-b border-ink/20 bg-transparent py-3 text-base text-ink outline-none transition-colors focus:border-ink"
+              placeholder="What's on your mind?"
+            ></textarea>
+            <p class="field-error mt-1.5 hidden text-xs text-rust">Add a few words so we know how to help.</p>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-cream transition-colors hover:bg-roast"
+          >
+            Send message
+          </button>
+
+          <p id="form-success" class="hidden text-sm text-moss">
+            Thanks — that's on its way. We usually reply within a day or two.
+          </p>
+        </form>
+      </div>
+
+      <div class="space-y-10" data-reveal>
+        <div>
+          <h2 class="font-display text-xl font-medium text-ink">Direct</h2>
+          <div class="mt-4 space-y-2 text-sm text-ink-soft">
+            <p><a href="mailto:hello@driftcoffee.example" class="underline-draw text-ink">hello@driftcoffee.example</a></p>
+            <p><a href="tel:+622112345678" class="underline-draw text-ink">+62 21 1234 5678</a></p>
+            <p>Jl. Kemang Selatan No. 12, Jakarta Selatan 12730</p>
+          </div>
+        </div>
+        <div>
+          <h2 class="font-display text-xl font-medium text-ink">Response time</h2>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
+            We're a five-person team — general questions get a reply within
+            two business days, wholesale inquiries within a week since they
+            need a proper answer, not a form letter.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-t border-ink/10 bg-paper px-6 py-20 md:px-10 md:py-28">
+    <div class="mx-auto max-w-[1400px]">
+      <p class="text-[13px] font-medium uppercase tracking-[0.14em] text-rust" data-reveal>Before you write in</p>
+      <h2 class="mt-3 max-w-lg font-display text-3xl font-medium text-ink md:text-4xl" data-reveal>
+        Common questions
+      </h2>
+      <div class="mt-10 divide-y divide-ink/10 border-y border-ink/10" data-reveal>
+        {faqs.map((item, i) => (
+          <div class="faq-item py-2">
+            <button
+              type="button"
+              class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-panel-${i}`}
+            >
+              <span class="font-display text-lg font-medium text-ink md:text-xl">{item.q}</span>
+              <span class="faq-icon shrink-0 text-2xl font-light text-ink-soft transition-transform duration-300">+</span>
+            </button>
+            <div id={`faq-panel-${i}`} class="faq-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+              <div class="overflow-hidden">
+                <p class="max-w-2xl pb-6 text-sm leading-relaxed text-ink-soft">{item.a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const successMsg = document.getElementById("form-success");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    form.querySelectorAll<HTMLElement>(".field-error").forEach((el) => el.classList.add("hidden"));
+
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      "[required]"
+    );
+    fields.forEach((field) => {
+      const error = field.parentElement?.querySelector(".field-error");
+      const isEmail = field.type === "email";
+      const filled = field.value.trim().length > 0;
+      const emailValid = !isEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
+
+      if (!filled || !emailValid) {
+        valid = false;
+        error?.classList.remove("hidden");
+        field.classList.add("border-rust");
+      } else {
+        field.classList.remove("border-rust");
+      }
+    });
+
+    if (valid) {
+      form.reset();
+      successMsg?.classList.remove("hidden");
+    } else {
+      successMsg?.classList.add("hidden");
+    }
+  });
+
+  document.querySelectorAll<HTMLElement>(".faq-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const expanded = trigger.getAttribute("aria-expanded") === "true";
+      const panel = trigger.nextElementSibling as HTMLElement | null;
+      const icon = trigger.querySelector(".faq-icon");
+
+      trigger.setAttribute("aria-expanded", String(!expanded));
+      if (panel) panel.style.gridTemplateRows = expanded ? "0fr" : "1fr";
+      icon?.classList.toggle("rotate-45", !expanded);
+    });
+  });
+</script>

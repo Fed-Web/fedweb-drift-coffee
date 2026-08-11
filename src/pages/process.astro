@@ -1,0 +1,120 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContourRings from "../components/illustrations/ContourRings.astro";
+import RoastCurve from "../components/illustrations/RoastCurve.astro";
+import DripPour from "../components/illustrations/DripPour.astro";
+import BeanShape from "../components/illustrations/BeanShape.astro";
+
+const accentClasses = {
+  amber: { bg: "bg-amber/15", text: "text-amber" },
+  rust: { bg: "bg-rust/15", text: "text-rust" },
+  moss: { bg: "bg-moss/15", text: "text-moss" },
+  roast: { bg: "bg-roast/15", text: "text-roast" },
+} as const;
+
+type Accent = keyof typeof accentClasses;
+
+const stages: { n: string; title: string; accent: Accent; Illustration: typeof ContourRings; copy: string; stat: { label: string; value: string } }[] = [
+  {
+    n: "01",
+    title: "Sourcing",
+    accent: "amber",
+    Illustration: ContourRings,
+    copy: "We buy direct from cooperatives and individual farms we've visited or vetted through long-term importer partners — never off a spot-market list. Every lot arrives with a lot sheet: farm, altitude, variety, process, harvest date.",
+    stat: { label: "Farms we buy from", value: "14" },
+  },
+  {
+    n: "02",
+    title: "Cupping & QC",
+    accent: "rust",
+    Illustration: BeanShape,
+    copy: "Every green sample is cupped blind against its own reference before we commit to a contract. We score for sweetness, acidity, body and defects using a modified SCA protocol, and we pass on anything that doesn't clear 84.",
+    stat: { label: "Minimum cupping score", value: "84 / 100" },
+  },
+  {
+    n: "03",
+    title: "Roasting",
+    accent: "moss",
+    Illustration: RoastCurve,
+    copy: "Each lot gets its own profile on our 12kg drum roaster — light roasts pulled early to preserve acidity and florals, darker roasts carried past second crack for body. We roast in batches under 12kg, twice a week.",
+    stat: { label: "Batch size", value: "12kg" },
+  },
+  {
+    n: "04",
+    title: "Resting",
+    accent: "roast",
+    Illustration: ContourRings,
+    copy: "Fresh-roasted coffee is still releasing CO2 and isn't ready to brew well. We rest every lot 5 to 10 days before it goes on the shelf, and print the roast date on every bag so you know exactly what you're getting.",
+    stat: { label: "Rest before sale", value: "5–10 days" },
+  },
+  {
+    n: "05",
+    title: "Brewing",
+    accent: "amber",
+    Illustration: DripPour,
+    copy: "Every bag ships with a dial-in sheet for pour-over, AeroPress and moka pot, tuned to that specific lot's density and roast level. In the tasting room, we brew it exactly the same way — no house secrets.",
+    stat: { label: "Brew guides per bag", value: "3" },
+  },
+];
+---
+
+<Layout
+  title="Process"
+  description="How Drift sources, cups, roasts, rests, and brews every lot — from farm relationship to the cup in your hand."
+>
+  <section class="px-6 pb-16 pt-14 md:px-10 md:pt-20">
+    <div class="mx-auto max-w-[1400px]">
+      <p class="text-[13px] font-medium uppercase tracking-[0.14em] text-rust" data-reveal>Our process</p>
+      <h1 class="mt-3 max-w-2xl font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl" data-reveal>
+        Five steps between the farm and your cup.
+      </h1>
+      <p class="mt-6 max-w-lg text-base leading-relaxed text-ink-soft" data-reveal>
+        None of it is proprietary. We'd rather you understand exactly what
+        you're paying for than trust a label that says "artisanal."
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:px-10 md:pb-32">
+    <div class="mx-auto flex max-w-[1400px] flex-col gap-20 md:gap-28">
+      {stages.map((stage, i) => (
+        <div
+          class={`grid items-center gap-10 md:grid-cols-2 md:gap-16 ${i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""}`}
+          data-reveal
+        >
+          <div class={`flex h-72 items-center justify-center rounded-[2px] ${accentClasses[stage.accent].bg} md:h-96`}>
+            <stage.Illustration class={`h-40 w-40 md:h-56 md:w-56 ${accentClasses[stage.accent].text}`} />
+          </div>
+          <div>
+            <span class="font-display text-sm italic text-roast-light">{stage.n}</span>
+            <h2 class="mt-2 font-display text-3xl font-medium text-ink md:text-4xl">{stage.title}</h2>
+            <p class="mt-5 max-w-md text-base leading-relaxed text-ink-soft">{stage.copy}</p>
+            <div class="mt-6 inline-flex items-baseline gap-2 border-t border-ink/15 pt-4">
+              <span class="font-display text-2xl font-medium text-ink">{stage.stat.value}</span>
+              <span class="text-[13px] text-ink-soft/70">{stage.stat.label}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-ink px-6 py-24 text-cream md:px-10 md:py-32">
+    <div class="mx-auto max-w-[1400px] text-center">
+      <h2 class="mx-auto max-w-2xl font-display text-4xl font-medium leading-tight md:text-5xl" data-reveal>
+        Curious how a specific lot was roasted?
+      </h2>
+      <p class="mx-auto mt-5 max-w-md text-cream/70" data-reveal>
+        Every bag we sell lists its roast date and dial-in sheet. If you want
+        more detail, just ask &mdash; we keep the cupping notes on file.
+      </p>
+      <a
+        href="/contact"
+        class="mt-8 inline-flex items-center gap-2 rounded-full bg-amber px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:bg-cream"
+        data-reveal
+      >
+        Ask us anything
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,56 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { articles } from "../../data/journal";
+import { formatDate } from "../../lib/format";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const more = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+---
+
+<Layout title={article.title} description={article.dek}>
+  <article class="px-6 pb-24 pt-14 md:px-10 md:pt-20">
+    <div class="mx-auto max-w-2xl">
+      <a href="/journal" class="underline-draw text-[13px] font-medium uppercase tracking-[0.1em] text-ink-soft">
+        &larr; Journal
+      </a>
+
+      <p class="mt-8 text-[13px] font-medium uppercase tracking-[0.14em] text-rust">
+        {article.category} &middot; {formatDate(article.date)} &middot; {article.readTime} read
+      </p>
+      <h1 class="mt-4 font-display text-4xl font-medium leading-[1.1] text-ink md:text-5xl">
+        {article.title}
+      </h1>
+      <p class="mt-6 font-display text-xl italic leading-relaxed text-ink-soft">{article.dek}</p>
+
+      <div class="mt-10 space-y-6 border-t border-ink/10 pt-10 text-base leading-[1.8] text-ink-soft">
+        {article.body.map((para) => <p>{para}</p>)}
+      </div>
+    </div>
+  </article>
+
+  <section class="bg-paper px-6 py-20 md:px-10 md:py-24">
+    <div class="mx-auto max-w-[1400px]">
+      <h2 class="mb-10 font-display text-3xl font-medium text-ink md:text-4xl">More from the journal</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        {more.map((a) => (
+          <a href={`/journal/${a.slug}`} class="group border-t border-ink/15 pt-6">
+            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-rust">
+              {a.category} &middot; {formatDate(a.date)}
+            </p>
+            <h3 class="mt-2 font-display text-2xl font-medium text-ink transition-colors group-hover:text-roast">
+              {a.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft">{a.dek}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

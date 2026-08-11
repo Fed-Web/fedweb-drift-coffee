@@ -1,0 +1,108 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BeanCard from "../../components/BeanCard.astro";
+import BeanShape from "../../components/illustrations/BeanShape.astro";
+import { beans } from "../../data/beans";
+import { formatIDR, accentMap } from "../../lib/format";
+
+export function getStaticPaths() {
+  return beans.map((bean) => ({
+    params: { slug: bean.slug },
+    props: { bean },
+  }));
+}
+
+const { bean } = Astro.props;
+const accent = accentMap[bean.accent];
+const related = beans.filter((b) => b.slug !== bean.slug).slice(0, 3);
+
+const brewGuides = [
+  { method: "Pour-over", ratio: "1:16", note: "Water just off the boil, 3 minute total pour." },
+  { method: "AeroPress", ratio: "1:14", note: "Medium-fine grind, 2 minute steep, gentle press." },
+  { method: "Moka pot", ratio: "1:9", note: "Best for our medium and dark roasts, low heat." },
+];
+---
+
+<Layout title={bean.name} description={bean.blurb}>
+  <section class="px-6 pb-16 pt-14 md:px-10 md:pt-20">
+    <div class="mx-auto max-w-[1400px]">
+      <a href="/beans" class="underline-draw text-[13px] font-medium uppercase tracking-[0.1em] text-ink-soft">
+        &larr; All beans
+      </a>
+
+      <div class="mt-8 grid gap-12 md:grid-cols-[0.85fr_1.15fr] md:items-start">
+        <div class={`flex h-[420px] items-center justify-center rounded-[2px] ${accent.bg} md:sticky md:top-28`}>
+          <BeanShape class="h-56 w-40 text-ink/90" />
+        </div>
+
+        <div>
+          <p class={`text-[13px] font-medium uppercase tracking-[0.14em] ${accent.text}`}>
+            {bean.origin} &middot; {bean.region}
+          </p>
+          <h1 class="mt-3 font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl">
+            {bean.name}
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{bean.blurb}</p>
+
+          <dl class="mt-8 grid grid-cols-2 gap-6 border-y border-ink/10 py-6 sm:grid-cols-4">
+            <div>
+              <dt class="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-soft/60">Altitude</dt>
+              <dd class="mt-1 font-display text-lg text-ink">{bean.altitude}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-soft/60">Process</dt>
+              <dd class="mt-1 font-display text-lg text-ink">{bean.process}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-soft/60">Roast</dt>
+              <dd class="mt-1 font-display text-lg text-ink">{bean.roast}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-soft/60">250g bag</dt>
+              <dd class="mt-1 font-display text-lg text-ink">{formatIDR(bean.price)}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-8 flex flex-wrap gap-2">
+            {bean.notes.map((note) => (
+              <span class="rounded-full border border-ink/15 px-3 py-1.5 text-[13px] text-ink-soft">{note}</span>
+            ))}
+          </div>
+
+          <p class="mt-8 max-w-xl text-base leading-relaxed text-ink-soft">{bean.story}</p>
+
+          <a
+            href="/contact"
+            class="mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-cream transition-colors hover:bg-roast"
+          >
+            Ask about this lot
+          </a>
+
+          <div class="mt-14">
+            <h2 class="font-display text-xl font-medium text-ink">Suggested brew ratios</h2>
+            <div class="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+              {brewGuides.map((guide) => (
+                <div class="flex items-center justify-between gap-4 py-4">
+                  <span class="font-display text-base text-ink">{guide.method}</span>
+                  <span class="text-sm text-ink-soft">{guide.note}</span>
+                  <span class="shrink-0 rounded-full bg-ink/[0.04] px-3 py-1 text-[12px] font-medium text-ink-soft">
+                    {guide.ratio}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper px-6 py-20 md:px-10 md:py-24">
+    <div class="mx-auto max-w-[1400px]">
+      <h2 class="mb-10 font-display text-3xl font-medium text-ink md:text-4xl">You might also like</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {related.map((b) => <BeanCard bean={b} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

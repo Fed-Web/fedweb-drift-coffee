@@ -1,0 +1,62 @@
+---
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink/10 bg-ink text-cream">
+  <div class="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-20">
+    <div class="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <div>
+        <a href="/" class="flex items-center gap-2.5">
+          <Logo class="h-9 w-9 text-amber" />
+          <span class="font-display text-2xl font-semibold">Drift</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">
+          A small roastery and tasting room sourcing directly from farms across
+          the archipelago and beyond. Roasted in small batches, every week.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-[13px] font-medium uppercase tracking-[0.12em] text-cream/40">Shop</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="/beans" class="underline-draw text-cream/80 hover:text-cream">All beans</a></li>
+          <li><a href="/beans?roast=Light" class="underline-draw text-cream/80 hover:text-cream">Light roast</a></li>
+          <li><a href="/beans?roast=Dark" class="underline-draw text-cream/80 hover:text-cream">Dark roast</a></li>
+          <li><a href="/process" class="underline-draw text-cream/80 hover:text-cream">Our process</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-[13px] font-medium uppercase tracking-[0.12em] text-cream/40">Studio</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="/visit" class="underline-draw text-cream/80 hover:text-cream">Visit</a></li>
+          <li><a href="/journal" class="underline-draw text-cream/80 hover:text-cream">Journal</a></li>
+          <li><a href="/contact" class="underline-draw text-cream/80 hover:text-cream">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-[13px] font-medium uppercase tracking-[0.12em] text-cream/40">
+          Tasting room
+        </h3>
+        <p class="mt-4 text-sm leading-relaxed text-cream/80">
+          Jl. Kemang Selatan No. 12<br />
+          Jakarta Selatan, 12730
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-cream/60">
+          Tue&ndash;Sun, 8am&ndash;5pm<br />
+          Closed Mondays for roasting
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-16 flex flex-col gap-4 border-t border-cream/10 pt-8 text-xs text-cream/40 md:flex-row md:items-center md:justify-between"
+    >
+      <p>&copy; {year} Drift Coffee Roasters. All rights reserved.</p>
+      <p>Design exploration &mdash; built as a front-end showcase.</p>
+    </div>
+  </div>
+</footer>
